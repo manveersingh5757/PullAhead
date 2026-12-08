@@ -6,3 +6,4 @@ dist/
 coverage/
 .DS_Store
 data/private/
+data/highway11.json
