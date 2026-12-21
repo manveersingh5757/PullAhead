@@ -236,3 +236,33 @@ Routine code changes should primarily be recorded through Git commits.
 Milestone entries should generally remain within 150–250 words unless additional architectural detail is necessary.
 
 This journal documents actual development decisions, demonstrated learning and AI-assisted engineering. Proposed features are not represented as completed software.
+## December 16, 2026 — Conditional Search Optimization
+
+### Initial approach
+
+Retrieve the nearest overall pullout and the nearest same-side pullout independently. Compare their IDs using a dedicated boolean function to prevent duplicate results.
+
+### Problem identified
+
+While reviewing null-handling scenarios, I recognized that the comparison function could return false both when the pullouts were identical and when no pullouts existed. This required separate existence checks in the calling logic.
+
+### Revised approach
+
+- Retrieve the nearest overall pullout first.
+- Stop if no eligible pullout exists.
+- Compare its direction with the truck's direction.
+- Perform a second search only when the nearest pullout is on the opposite side.
+- Display the same-side alternative only if it exists.
+
+### Engineering benefits
+
+- Eliminates unnecessary searches.
+- Removes the need for a dedicated ID comparison function.
+- Simplifies conditional logic.
+- Preserves the original product requirements.
+
+The time complexity remains O(n) with respect to the pullout count when skip-history lookup cost is held constant. However, the revised approach reduces unnecessary array traversals.
+
+### Status
+
+Design agreed upon. Implementation and testing pending.
